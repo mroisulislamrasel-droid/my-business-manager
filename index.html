@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমার ব্যবসার হিসাব</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f4f6f8;color:#17202a}header{background:#145c45;color:white;padding:20px}h1{font-size:22px;margin:0 0 5px}.wrap{padding:14px;max-width:760px;margin:auto}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card,form,.panel{background:white;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 5px #0001}.num{font-size:22px;font-weight:700;color:#145c45}label{display:block;margin:9px 0 4px}input,select,button{width:100%;padding:11px;border:1px solid #ccd3d8;border-radius:8px;font:inherit}button{background:#145c45;color:white;border:0;margin-top:10px;font-weight:600}.secondary{background:#e8efec;color:#145c45}.item{border-top:1px solid #eee;padding:10px 0}.muted{color:#65717a;font-size:13px}h2{font-size:18px;margin:5px 0 10px}
+</style></head><body>
+<header><h1>আমার ব্যবসার হিসাব</h1><div>পণ্য, অর্ডার, বিক্রি ও স্টক হিসাব</div></header><main class="wrap">
+<div class="stats"><div class="card">মোট পণ্য<div class="num" id="pc">0</div></div><div class="card">মোট অর্ডার<div class="num" id="oc">0</div></div><div class="card">মোট বিক্রি<div class="num" id="sales">৳০</div></div><div class="card">মজুত পণ্য<div class="num" id="stock">0</div></div></div>
+<form id="productForm"><h2>নতুন পণ্য যোগ করো</h2><label>পণ্যের নাম</label><input id="pname" required placeholder="যেমন: বেবি সোয়েটার"><label>ক্রয়মূল্য (টাকা)</label><input id="pcost" type="number" min="0" required><label>বিক্রয়মূল্য (টাকা)</label><input id="pprice" type="number" min="0" required><label>স্টকের পরিমাণ</label><input id="pqty" type="number" min="0" required><button>পণ্য সংরক্ষণ</button></form>
+<section class="panel"><h2>পণ্যের তালিকা</h2><div id="products" class="muted">এখনো কোনো পণ্য যোগ করা হয়নি।</div></section>
+<form id="orderForm"><h2>নতুন অর্ডার যোগ করো</h2><label>পণ্য</label><select id="oprod" required></select><label>পরিমাণ</label><input id="oqty" type="number" min="1" value="1" required><label>ক্রেতার নাম</label><input id="customer" placeholder="ক্রেতার নাম"><label>অর্ডারের অবস্থা</label><select id="ostatus"><option>নতুন</option><option>ডেলিভারি হয়েছে</option><option>রিটার্ন</option><option>বাতিল</option></select><button>অর্ডার সংরক্ষণ</button></form>
+<section class="panel"><h2>অর্ডারের তালিকা</h2><div id="orders" class="muted">এখনো কোনো অর্ডার নেই।</div></section>
+<p class="muted">এই সংস্করণে তথ্য এই ব্রাউজারের ফোনেই সংরক্ষিত হয়। নিয়মিত ব্যাকআপ রাখবে।</p>
+</main><script>
+const $=id=>document.getElementById(id);let products=JSON.parse(localStorage.bizProducts||'[]'),orders=JSON.parse(localStorage.bizOrders||'[]');const money=n=>'৳'+Number(n||0).toLocaleString('bn-BD');
+function save(){localStorage.bizProducts=JSON.stringify(products);localStorage.bizOrders=JSON.stringify(orders);render()}
+function render(){$('pc').textContent=products.length;$('oc').textContent=orders.length;$('sales').textContent=money(orders.filter(o=>o.status==='ডেলিভারি হয়েছে').reduce((s,o)=>s+o.price*o.qty,0));$('stock').textContent=products.reduce((s,p)=>s+p.qty,0);$('products').innerHTML=products.length?products.map((p,i)=>`<div class="item"><b>${p.name}</b><br>ক্রয় ${money(p.cost)} · বিক্রি ${money(p.price)} · স্টক ${p.qty}<br><button class="secondary" onclick="delProduct(${i})">মুছুন</button></div>`).join(''):'এখনো কোনো পণ্য যোগ করা হয়নি।';$('oprod').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} (স্টক ${p.qty})</option>`).join('');$('orders').innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="item"><b>${o.name}</b> — ${o.qty}টি · ${money(o.price*o.qty)}<br>ক্রেতা: ${o.customer||'উল্লেখ নেই'} · অবস্থা: ${o.status}</div>`).join(''):'এখনো কোনো অর্ডার নেই।'}
+function delProduct(i){if(confirm('পণ্যটি মুছবে?')){products.splice(i,1);save()}}
+$('productForm').onsubmit=e=>{e.preventDefault();products.push({name:$('pname').value,cost:+$('pcost').value,price:+$('pprice').value,qty:+$('pqty').value});e.target.reset();save()};
+$('orderForm').onsubmit=e=>{e.preventDefault();let p=products[+$('oprod').value],q=+$('oqty').value;if(!p||q<1||q>p.qty){alert('পণ্য নির্বাচন করো এবং স্টকের মধ্যে পরিমাণ দাও।');return}let status=$('ostatus').value;if(status==='নতুন')p.qty-=q;orders.push({name:p.name,price:p.price,qty:q,customer:$('customer').value,status});e.target.reset();save()};render();
+</script></body></html>
