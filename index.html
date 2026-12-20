@@ -2,22 +2,78 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>আমার ব্যবসার হিসাব</title>
+<title>Fashion & Lifestyle | Online Shop</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f4f6f8;color:#17202a}header{background:#145c45;color:white;padding:20px}h1{font-size:22px;margin:0 0 5px}.wrap{padding:14px;max-width:760px;margin:auto}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card,form,.panel{background:white;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 5px #0001}.num{font-size:22px;font-weight:700;color:#145c45}label{display:block;margin:9px 0 4px}input,select,button{width:100%;padding:11px;border:1px solid #ccd3d8;border-radius:8px;font:inherit}button{background:#145c45;color:white;border:0;margin-top:10px;font-weight:600}.secondary{background:#e8efec;color:#145c45}.item{border-top:1px solid #eee;padding:10px 0}.muted{color:#65717a;font-size:13px}h2{font-size:18px;margin:5px 0 10px}
-</style></head><body>
-<header><h1>আমার ব্যবসার হিসাব</h1><div>পণ্য, অর্ডার, বিক্রি ও স্টক হিসাব</div></header><main class="wrap">
-<div class="stats"><div class="card">মোট পণ্য<div class="num" id="pc">0</div></div><div class="card">মোট অর্ডার<div class="num" id="oc">0</div></div><div class="card">মোট বিক্রি<div class="num" id="sales">৳০</div></div><div class="card">মজুত পণ্য<div class="num" id="stock">0</div></div></div>
-<form id="productForm"><h2>নতুন পণ্য যোগ করো</h2><label>পণ্যের নাম</label><input id="pname" required placeholder="যেমন: বেবি সোয়েটার"><label>ক্রয়মূল্য (টাকা)</label><input id="pcost" type="number" min="0" required><label>বিক্রয়মূল্য (টাকা)</label><input id="pprice" type="number" min="0" required><label>স্টকের পরিমাণ</label><input id="pqty" type="number" min="0" required><button>পণ্য সংরক্ষণ</button></form>
-<section class="panel"><h2>পণ্যের তালিকা</h2><div id="products" class="muted">এখনো কোনো পণ্য যোগ করা হয়নি।</div></section>
-<form id="orderForm"><h2>নতুন অর্ডার যোগ করো</h2><label>পণ্য</label><select id="oprod" required></select><label>পরিমাণ</label><input id="oqty" type="number" min="1" value="1" required><label>ক্রেতার নাম</label><input id="customer" placeholder="ক্রেতার নাম"><label>অর্ডারের অবস্থা</label><select id="ostatus"><option>নতুন</option><option>ডেলিভারি হয়েছে</option><option>রিটার্ন</option><option>বাতিল</option></select><button>অর্ডার সংরক্ষণ</button></form>
-<section class="panel"><h2>অর্ডারের তালিকা</h2><div id="orders" class="muted">এখনো কোনো অর্ডার নেই।</div></section>
-<p class="muted">এই সংস্করণে তথ্য এই ব্রাউজারের ফোনেই সংরক্ষিত হয়। নিয়মিত ব্যাকআপ রাখবে।</p>
-</main><script>
-const $=id=>document.getElementById(id);let products=JSON.parse(localStorage.bizProducts||'[]'),orders=JSON.parse(localStorage.bizOrders||'[]');const money=n=>'৳'+Number(n||0).toLocaleString('bn-BD');
-function save(){localStorage.bizProducts=JSON.stringify(products);localStorage.bizOrders=JSON.stringify(orders);render()}
-function render(){$('pc').textContent=products.length;$('oc').textContent=orders.length;$('sales').textContent=money(orders.filter(o=>o.status==='ডেলিভারি হয়েছে').reduce((s,o)=>s+o.price*o.qty,0));$('stock').textContent=products.reduce((s,p)=>s+p.qty,0);$('products').innerHTML=products.length?products.map((p,i)=>`<div class="item"><b>${p.name}</b><br>ক্রয় ${money(p.cost)} · বিক্রি ${money(p.price)} · স্টক ${p.qty}<br><button class="secondary" onclick="delProduct(${i})">মুছুন</button></div>`).join(''):'এখনো কোনো পণ্য যোগ করা হয়নি।';$('oprod').innerHTML=products.map((p,i)=>`<option value="${i}">${p.name} (স্টক ${p.qty})</option>`).join('');$('orders').innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="item"><b>${o.name}</b> — ${o.qty}টি · ${money(o.price*o.qty)}<br>ক্রেতা: ${o.customer||'উল্লেখ নেই'} · অবস্থা: ${o.status}</div>`).join(''):'এখনো কোনো অর্ডার নেই।'}
-function delProduct(i){if(confirm('পণ্যটি মুছবে?')){products.splice(i,1);save()}}
-$('productForm').onsubmit=e=>{e.preventDefault();products.push({name:$('pname').value,cost:+$('pcost').value,price:+$('pprice').value,qty:+$('pqty').value});e.target.reset();save()};
-$('orderForm').onsubmit=e=>{e.preventDefault();let p=products[+$('oprod').value],q=+$('oqty').value;if(!p||q<1||q>p.qty){alert('পণ্য নির্বাচন করো এবং স্টকের মধ্যে পরিমাণ দাও।');return}let status=$('ostatus').value;if(status==='নতুন')p.qty-=q;orders.push({name:p.name,price:p.price,qty:q,customer:$('customer').value,status});e.target.reset();save()};render();
-</script></body></html>
+:root{--navy:#17233c;--pink:#e96f92;--pale:#fff0f3;--ink:#292532}
+*{box-sizing:border-box}body{margin:0;background:#fffaf9;color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+.top{background:var(--navy);color:#fff;padding:9px 5%;display:flex;justify-content:space-between;font-size:13px}
+header{background:#fff;padding:18px 5%;display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:3;box-shadow:0 2px 12px #00000008}
+.brand{display:flex;align-items:center;gap:10px;min-width:245px}.mark{background:var(--pink);color:#fff;padding:13px;border-radius:13px;font-size:20px;font-weight:bold}
+.brand strong,.brand small{display:block}.brand small{color:#888;font-size:11px;margin-top:4px}
+.search{flex:1;padding:13px 18px;border:1px solid #eee;border-radius:28px;font-size:14px;min-width:80px}
+.cart{border:0;border-radius:24px;background:var(--navy);color:white;padding:12px 19px;cursor:pointer}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 5%;background:var(--pale);white-space:nowrap}
+nav button{border:0;background:transparent;padding:9px 15px;border-radius:22px;cursor:pointer}nav button.active{background:var(--pink);color:white}
+main{max-width:1200px;margin:auto;padding:25px 20px}
+.hero{min-height:315px;border-radius:22px;background:linear-gradient(110deg,#ffe2e9,#fff1ed);display:flex;align-items:center;justify-content:space-between;padding:35px 6%;overflow:hidden}
+.hero-copy{max-width:58%}.eyebrow{color:#d65e82;font-weight:bold;font-size:13px}
+h1{font-size:clamp(28px,4vw,47px);line-height:1.22;margin:12px 0}.hero p{color:#6c6267;line-height:1.7}
+.cta{display:inline-block;background:var(--pink);color:white;text-decoration:none;border:0;border-radius:25px;padding:13px 22px;font-weight:bold;cursor:pointer}
+.hero-art{width:34%;height:230px;border-radius:48% 48% 14px 14px;background:linear-gradient(145deg,#f8b9ca,#f6d6d0);display:grid;place-content:center;text-align:center;color:#903e5a;font-size:22px;font-weight:bold;letter-spacing:3px;line-height:1.8}
+.benefits{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:23px 8px;border-bottom:1px solid #f0e6e8;color:#625860}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 18px}.section-head h2{margin:6px 0}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border:1px solid #f1e8ea;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px #3d1d2b08}
+.pic{height:190px;background:linear-gradient(145deg,#f8e6eb,#f6d4df);display:grid;place-content:center;color:#bd7187;font-size:43px}
+.pic img{width:100%;height:100%;object-fit:cover}.body{padding:14px}.body h3{font-size:16px;margin:3px 0 9px}.price{font-weight:bold;color:#d64f78}.old{font-size:12px;color:#999;text-decoration:line-through;margin-left:7px}.body small{display:block;color:#777;margin-top:7px}.body button{width:100%;margin-top:12px;border:0;border-radius:22px;padding:10px;background:var(--navy);color:#fff;cursor:pointer}
+footer{margin-top:45px;background:var(--navy);color:white;text-align:center;padding:28px}
+.drawer{position:fixed;z-index:8;right:0;top:0;height:100vh;width:min(420px,100%);background:white;box-shadow:0 0 0 100vw #0007;padding:20px;overflow:auto}.hide{display:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer-head button{border:0;background:none;font-size:23px}
+.line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.line button{border:0;background:#fbe8ed;padding:4px 9px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0;font:inherit}textarea{min-height:75px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:22px;display:none;z-index:10}
+@media(max-width:800px){header{flex-wrap:wrap;gap:12px}.brand{flex:1;min-width:0}.search{order:3;flex-basis:100%}.products{grid-template-columns:repeat(2,1fr)}.hero{min-height:250px}.hero-art{height:170px;width:34%}.hero-copy{max-width:63%}}
+@media(max-width:430px){main{padding:15px 12px}.hero{padding:23px}.hero-art{display:none}.hero-copy{max-width:100%}.pic{height:150px}.top{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="top"><span>সারা বাংলাদেশে হোম ডেলিভারি</span><span>ক্যাশ অন ডেলিভারি</span></div>
+<header>
+ <div class="brand"><div class="mark">F&L</div><div><strong>Fashion & Lifestyle</strong><small>আপনার পছন্দের কেনাকাটা এক জায়গায়</small></div></div>
+ <input class="search" id="search" placeholder="আপনার পছন্দের পণ্য খুঁজুন...">
+ <button class="cart" onclick="toggleCart()">কার্ট (<b id="count">0</b>)</button>
+</header>
+<nav id="cats"></nav>
+<main>
+ <section class="hero"><div class="hero-copy"><div class="eyebrow">নতুন কালেকশন</div><h1>পছন্দের কেনাকাটা<br>এখন আরও সহজ</h1><p>সুন্দর পণ্য, সাশ্রয়ী দাম এবং নির্ভরযোগ্য ডেলিভারি—সবকিছু এক জায়গায়।</p><a class="cta" href="#items">এখনই শপিং করুন</a></div><div class="hero-art">FASHION<br>& LIFESTYLE</div></section>
+ <div class="benefits"><span>🚚 সারা দেশে ডেলিভারি</span><span>💵 ক্যাশ অন ডেলিভারি</span><span>☎️ অর্ডার সহায়তা</span></div>
+ <div class="section-head"><div><div class="eyebrow">আপনার পছন্দের কালেকশন</div><h2>জনপ্রিয় পণ্য</h2></div><span id="total"></span></div>
+ <section class="products" id="items"></section>
+</main>
+<footer>© 2026 Fashion & Lifestyle · সকল স্বত্ব সংরক্ষিত</footer>
+<div id="drawer" class="drawer hide"><div class="drawer-head"><h2>আপনার কার্ট</h2><button onclick="toggleCart()">×</button></div><div id="cartItems"></div><h3>মোট: ৳<span id="sum">0</span></h3><form id="order"><h3>অর্ডার সম্পন্ন করুন</h3><input name="name" placeholder="আপনার নাম" required><input name="phone" placeholder="মোবাইল নম্বর" required><textarea name="address" placeholder="সম্পূর্ণ ঠিকানা" required></textarea><button class="cta">ক্যাশ অন ডেলিভারিতে অর্ডার করুন</button></form><p style="font-size:12px;color:#888">এটি শুধু ডিজাইন/ইন্টারঅ্যাকশন প্রিভিউ। অর্ডার কোথাও জমা হবে না।</p></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:"কটন থ্রি-পিস",cat:"নারীদের পোশাক",price:1250,old:1500,stock:20,emoji:"👗"},
+{id:2,name:"স্টাইলিশ হ্যান্ডব্যাগ",cat:"ব্যাগ",price:950,old:1150,stock:15,emoji:"👜"},
+{id:3,name:"বেবি ড্রেস",cat:"শিশুদের পোশাক",price:650,old:800,stock:12,emoji:"🧸"},
+{id:4,name:"ফ্যাশন জুয়েলারি সেট",cat:"জুয়েলারি",price:450,old:550,stock:25,emoji:"💎"},
+{id:5,name:"আরামদায়ক স্যান্ডেল",cat:"জুতা",price:780,old:0,stock:10,emoji:"👡"},
+{id:6,name:"কসমেটিকস সেট",cat:"কসমেটিকস",price:890,old:990,stock:8,emoji:"🧴"},
+{id:7,name:"শিশুদের জুতা",cat:"শিশুদের পোশাক",price:520,old:0,stock:14,emoji:"👟"},
+{id:8,name:"লেডিস স্কার্ফ",cat:"নারীদের পোশাক",price:390,old:450,stock:30,emoji:"🧣"}];
+let cart=[],active="সব";
+const fmt=n=>Number(n).toLocaleString("en-US");
+function drawCats(){let cats=["সব",...new Set(products.map(p=>p.cat))];document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===active?'active':''}" onclick="choose('${c}')">${c==="সব"?"সব পণ্য":c}</button>`).join("")}
+function draw(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(active==="সব"||p.cat===active)&&(p.name+" "+p.cat).toLowerCase().includes(q));document.getElementById("total").textContent=list.length+"টি পণ্য";document.getElementById("items").innerHTML=list.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="body"><h3>${p.name}</h3><div class="price">৳${fmt(p.price)} ${p.old?`<span class="old">৳${fmt(p.old)}</span>`:""}</div><small>স্টকে আছে</small><button onclick="add(${p.id})">কার্টে যোগ করুন</button></div></article>`).join("");drawCats()}
+function choose(c){active=c;draw()}document.getElementById("search").addEventListener("input",draw);
+function notify(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)}
+function add(id){let x=cart.find(i=>i.id===id);if(x)x.qty++;else cart.push({id,qty:1});renderCart();notify("কার্টে যোগ হয়েছে")}
+function toggleCart(){document.getElementById("drawer").classList.toggle("hide");renderCart()}
+function renderCart(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0);document.getElementById("cartItems").innerHTML=cart.map(i=>{let p=products.find(x=>x.id===i.id);return `<div class="line"><span>${p.name} × ${i.qty}</span><span>৳${fmt(p.price*i.qty)} <button onclick="removeItem(${p.id})">×</button></span></div>`}).join("")||"<p>কার্ট খালি।</p>";document.getElementById("sum").textContent=fmt(cart.reduce((a,i)=>a+products.find(p=>p.id===i.id).price*i.qty,0))}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);renderCart()}
+document.getElementById("order").addEventListener("submit",e=>{e.preventDefault();notify("এটি প্রিভিউ—অর্ডার সংরক্ষণ হয়নি।");});
+draw();renderCart();
+</script>
+</body></html>
