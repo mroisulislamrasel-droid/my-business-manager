@@ -2,91 +2,49 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Afsana Fashion & Lifestyle</title>
-<meta name="description" content="Afsana Fashion & Lifestyle - Shop Smart, Live Stylish">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Afsana Fashion & Lifestyle — Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-:root{--navy:#172545;--pink:#e50978;--pink2:#ff4ba2;--pale:#fff0f7;--yellow:#ffd72f;--ink:#17213a}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
-.top{background:var(--navy);color:#fff;padding:9px 3%;display:flex;justify-content:space-between;font-size:14px;gap:10px;flex-wrap:wrap}
-.header{display:flex;align-items:center;gap:22px;padding:15px 3%;background:white;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;min-width:270px}.logo{width:70px;height:65px;border-radius:18px;background:linear-gradient(135deg,var(--pink),#ff9bca);display:grid;place-items:center;color:white;font-size:36px;box-shadow:0 5px 14px #e5097833}
-.brand h1{font-size:27px;margin:0;color:var(--navy)}.brand h1 span{color:var(--pink)}.brand small{font-style:italic;color:#536078}
-.search{display:flex;flex:1;min-width:220px;height:48px;border:1px solid #ddd;border-radius:10px;overflow:hidden}.search input{flex:1;border:0;padding:0 16px;min-width:0}.search button{background:var(--pink);color:white;width:62px;font-size:20px}
-.headlinks{display:flex;gap:18px;font-weight:bold;align-items:center}
-.nav{background:linear-gradient(90deg,#fff0f7,#fff);padding:0 3%;display:flex;align-items:center;gap:25px;min-height:54px;overflow:auto;white-space:nowrap}
-.menuBtn{background:var(--pink);color:white;padding:15px 20px;border-radius:9px;font-weight:bold}.nav a{color:var(--ink);text-decoration:none;font-weight:bold}
-main{padding:14px 2.2%}.heroGrid{display:grid;grid-template-columns:250px minmax(0,1fr) 285px;gap:12px}
-.sideCats{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff}.sideCats h3{margin:0;padding:15px;background:var(--pink);color:white}.cat{padding:10px 16px;border-bottom:1px solid #f1edf0;display:flex;gap:12px;align-items:center;font-weight:600}.cat span:first-child{font-size:20px}
-.hero{height:345px;position:relative;overflow:hidden;border-radius:12px;background:var(--pale)}.slides{height:100%;position:relative}.slide{position:absolute;inset:0;display:flex;align-items:center;padding:30px 5%;background:linear-gradient(100deg,#ffe5f1,#ffc9df);opacity:0;transform:translateY(-22px);transition:opacity .65s,transform .65s}.slide.active{opacity:1;transform:translateY(0);z-index:1}.slideText{max-width:55%;z-index:2}.slide h2{font-size:clamp(26px,3vw,45px);line-height:1.25;margin:0 0 18px;color:#39113b}.slide p{font-size:18px}.pill{background:var(--pink);color:white;padding:13px 25px;border-radius:30px;font-weight:bold}.fashionArt{position:absolute;right:1%;bottom:0;width:44%;height:100%;display:grid;place-items:center;font-size:130px;background:radial-gradient(circle at 55% 45%,#fff8 0 18%,transparent 19%),linear-gradient(120deg,transparent,#f48ab9)}
-.dots{position:absolute;bottom:12px;left:50%;z-index:3;display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:#fff}.dots i.on{background:var(--pink)}
-.offers{display:flex;flex-direction:column;gap:12px}.offer{flex:1;border-radius:12px;padding:18px;min-height:160px;background:linear-gradient(120deg,#ffe3ef,#ffb9d6);position:relative;overflow:hidden}.offer:nth-child(2){background:linear-gradient(120deg,#fff0f5,#ffc7e0)}.offer b{font-size:30px;color:var(--pink);display:block}.offer strong{font-size:19px}.offer .emoji{position:absolute;right:8px;bottom:4px;font-size:70px}
-.benefits{margin:14px 0;background:#fff1f7;border-radius:12px;padding:15px;display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;font-weight:bold}.benefits span{padding:5px}
-.productsHead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}.productsHead h2{margin:0;background:var(--pink);color:#fff;padding:10px 18px;border-radius:9px;font-size:20px}
-.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.product{border:1px solid #eee;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px #18213a0b;position:relative}.product .pic{height:155px;border-radius:9px;background:linear-gradient(135deg,#fff0f7,#f9f9ff);display:grid;place-items:center;font-size:88px;overflow:hidden}.product img{width:100%;height:100%;object-fit:contain}.discount{position:absolute;right:14px;top:14px;background:var(--pink);color:white;border-radius:20px;padding:4px 9px;font-size:12px}.product h3{font-size:15px;min-height:38px;margin:10px 0 4px}.price{color:#d50032;font-weight:bold;font-size:18px}.old{color:#888;text-decoration:line-through;font-size:13px;margin-left:6px}.order{width:100%;margin-top:10px;background:var(--pink);color:white;border-radius:8px;padding:10px;font-weight:bold}.order:hover,.pill:hover{background:#bd0060}
-.gift{margin-top:16px;background:linear-gradient(135deg,#ffb8d8,#f20b80);color:white;border-radius:12px;padding:20px;text-align:center;font-size:23px;font-weight:bold}
-footer{margin-top:24px;background:var(--navy);color:white;text-align:center;padding:22px}
-.drawerShade,.modalShade{position:fixed;inset:0;background:#10182c88;z-index:20;display:none}.drawer{position:absolute;left:0;top:0;bottom:0;width:min(330px,85vw);background:white;overflow:auto;padding-bottom:30px}.drawer h3{margin:0;padding:20px;background:var(--pink);color:#fff}.drawer .cat{font-size:16px}.close{float:right;background:transparent;color:inherit;font-size:25px}
-.modalShade{z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.modal{background:#fff;border-radius:15px;width:min(480px,100%);max-height:92vh;overflow:auto;padding:22px}.modal h2{margin-top:0}.field{display:block;width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0 13px}.modal label{font-weight:bold}.primary{background:var(--pink);color:white;padding:12px 18px;border-radius:8px;font-weight:bold}
-#adminView{display:none;padding:25px;max-width:1000px;margin:auto}#adminView h2{color:var(--pink)}.adminCard{border:1px solid #eee;border-radius:12px;padding:18px;margin:12px 0}.adminGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.notice{background:#fff5d6;padding:12px;border-radius:8px;font-size:14px}
-@media(max-width:1000px){.heroGrid{grid-template-columns:210px minmax(0,1fr)}.offers{grid-column:1/-1;flex-direction:row}.offer{min-height:130px}.products{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.top{font-size:11px}.header{gap:10px;padding:12px}.brand{min-width:0;flex:1}.brand h1{font-size:19px}.logo{width:52px;height:50px;font-size:27px}.headlinks{font-size:12px}.search{order:3;flex-basis:100%}.nav{gap:14px}.nav a{font-size:13px}.heroGrid{display:block}.sideCats{display:none}.hero{height:280px;margin-bottom:10px}.slide{padding:20px 5%}.slideText{max-width:63%}.slide h2{font-size:25px}.slide p{font-size:14px}.fashionArt{font-size:85px;width:40%}.offers{display:flex}.offer{min-height:120px;padding:12px}.offer b{font-size:23px}.offer .emoji{font-size:48px}.benefits{font-size:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product .pic{height:130px;font-size:65px}.productsHead h2{font-size:16px}.adminGrid{grid-template-columns:1fr}}
-</style></head>
+.preview-ribbon{background:#6d4b5a;color:#fff;text-align:center;padding:8px;font-size:12px;position:sticky;top:0;z-index:20}
+.preview-product-image{height:245px;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;font:700 38px "Playfair Display",serif}
+.preview-product-image.one{background:linear-gradient(135deg,#c88f94,#f0d7cf)}.preview-product-image.two{background:linear-gradient(135deg,#d5b7a4,#f3e7db)}.preview-product-image.three{background:linear-gradient(135deg,#a78d9e,#e4d7e4)}.preview-product-image.four{background:linear-gradient(135deg,#b9a28a,#eadac8)}
+.preview-sample-tag{display:inline-block;background:#f8e9e5;color:#995a65;padding:5px 9px;font-size:10px;margin-bottom:9px}
+@media(max-width:700px){.preview-product-image{height:170px}}
+</style>
+</head>
 <body>
-<div id="storeView">
-<div class="top"><span>🚚 সারা বাংলাদেশে ডেলিভারি　 |　 🌐 Worldwide Shipping</span><span>👤 লগইন / রেজিস্ট্রেশন　 |　 আমার অ্যাকাউন্ট　 |　 অর্ডার ট্র্যাক করুন</span></div>
-<header class="header"><div class="brand"><div class="logo">🛍</div><div><h1 id="storeName">Afsana <span>Fashion & Lifestyle</span></h1><small>Shop Smart • Live Stylish</small></div></div>
-<div class="search"><input id="searchBox" placeholder="পণ্য খুঁজুন..."><button onclick="searchProducts()">⌕</button></div><div class="headlinks"><span>♡ পছন্দের তালিকা</span><span>📦 অর্ডার</span></div></header>
-<nav class="nav"><button class="menuBtn" onclick="openDrawer()">☰　 সব ক্যাটাগরি</button><a href="#">⌂　হোম</a><a href="#products">🔥　আজকের অফার</a><a href="#products">🎁　বেস্ট সেলিং</a><a href="#products">⭐　নতুন পণ্য</a><a href="#offers">💗　বিশেষ ছাড়</a><a href="#footer">✉　যোগাযোগ</a></nav>
-<main><section class="heroGrid">
-<aside class="sideCats"><h3>☰　সব ক্যাটাগরি</h3><div id="sideCatList"></div></aside>
-<div class="hero"><div class="slides" id="slides">
-<div class="slide active"><div class="slideText"><h2>ফ্যাশনের সাথে<br>জীবন হোক আরও সুন্দর</h2><p>নতুন কালেকশন • আকর্ষণীয় দাম</p><button class="pill" onclick="document.getElementById('products').scrollIntoView()">এখনই কিনুন →</button></div><div class="fashionArt">👗</div></div>
-<div class="slide"><div class="slideText"><h2>নতুন স্টাইলের<br>নতুন সব কালেকশন</h2><p>আপনার পছন্দের পণ্য এখন এক জায়গায়</p><button class="pill" onclick="document.getElementById('products').scrollIntoView()">এখনই কিনুন →</button></div><div class="fashionArt">👜</div></div>
-<div class="slide"><div class="slideText"><h2>প্রতিদিন থাকুক<br>নতুন ফ্যাশনের ছোঁয়া</h2><p>বিশেষ অফার সীমিত সময়ের জন্য</p><button class="pill" onclick="document.getElementById('products').scrollIntoView()">এখনই কিনুন →</button></div><div class="fashionArt">👠</div></div></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
-<div class="offers" id="offers"><div class="offer"><strong id="offer1Title">Flat</strong><b id="offer1Discount">30% OFF</b><strong id="offer1Sub">Fashion Collection</strong><span class="emoji">👚</span></div><div class="offer"><strong id="offer2Title">Up to</strong><b id="offer2Discount">50% OFF</b><strong id="offer2Sub">Beauty & Care</strong><span class="emoji">💄</span></div></div>
-</section>
-<div class="benefits"><span>🚚 ফ্রি ডেলিভারি</span><span>🛡 নিরাপদ কেনাকাটা</span><span>↩ সহজ রিটার্ন</span><span>🎧 24/7 সাপোর্ট</span><span>🎁 বিশেষ অফার</span></div>
-<div class="productsHead"><h2>☆　জনপ্রিয় পণ্য সমূহ</h2><a href="#products">সবগুলো দেখুন →</a></div><section class="products" id="products">
-<div class="product"><div class="pic">👗</div><span class="discount">-25%</span><h3>লাক্সারি এমব্রয়ডারি ড্রেস</h3><div class="price">৳১,৪৯৯ <span class="old">৳১,৯৯৯</span></div><button class="order" onclick="openOrder('লাক্সারি এমব্রয়ডারি ড্রেস')">অর্ডার করুন</button></div>
-<div class="product"><div class="pic">👕</div><span class="discount">-30%</span><h3>মেনস পোলো টি-শার্ট</h3><div class="price">৳৬৯৯ <span class="old">৳৯৯৯</span></div><button class="order" onclick="openOrder('মেনস পোলো টি-শার্ট')">অর্ডার করুন</button></div>
-<div class="product"><div class="pic">🎀</div><span class="discount">-20%</span><h3>বেবি গার্লস ফ্রক</h3><div class="price">৳৭৯৯ <span class="old">৳৯৯৯</span></div><button class="order" onclick="openOrder('বেবি গার্লস ফ্রক')">অর্ডার করুন</button></div>
-<div class="product"><div class="pic">👜</div><span class="discount">-15%</span><h3>স্টাইলিশ হ্যান্ডব্যাগ</h3><div class="price">৳১,৬৯৯ <span class="old">৳১,৯৯৯</span></div><button class="order" onclick="openOrder('স্টাইলিশ হ্যান্ডব্যাগ')">অর্ডার করুন</button></div>
-<div class="product"><div class="pic">👟</div><span class="discount">-20%</span><h3>স্পোর্টস সুজ</h3><div class="price">৳১,৫৯৯ <span class="old">৳১,৯৯৯</span></div><button class="order" onclick="openOrder('স্পোর্টস সুজ')">অর্ডার করুন</button></div></section>
-<div class="gift">🎁 প্রতিদিন নতুন অফার!　 <button class="pill" onclick="document.getElementById('products').scrollIntoView()">এখনই দেখুন →</button></div>
-</main><footer id="footer">♥　কেনাকাটায় সন্তুষ্টি নিশ্চিত　　★　সেরা মানের পণ্য　　✿　Afsana Fashion & Lifestyle</footer>
-</div>
-<div class="drawerShade" id="drawerShade" onclick="closeDrawer(event)"><div class="drawer"><h3>সব ক্যাটাগরি <button class="close" onclick="closeDrawer()">×</button></h3><div id="drawerCatList"></div></div></div>
-<div class="modalShade" id="orderShade"><div class="modal"><button class="close" onclick="closeOrder()">×</button><h2>অর্ডার ফর্ম</h2><p id="chosenProduct"></p><form id="orderForm"><label>আপনার নাম</label><input class="field" name="name" required><label>মোবাইল নম্বর</label><input class="field" name="phone" required><label>সম্পূর্ণ ঠিকানা</label><textarea class="field" name="address" required></textarea><label>পরিমাণ</label><input class="field" name="qty" type="number" min="1" value="1" required><button class="primary">অর্ডার জমা দিন</button></form><p id="orderMsg"></p></div></div>
-<div id="adminView"><h2>Afsana Admin Control Panel</h2><p id="adminStatus"></p><div class="notice">এটি Google লগইনযুক্ত অ্যাডমিনের জন্য। কাস্টমার হোমপেজে কোনো অ্যাডমিন বাটন দেখানো হয় না। Google OAuth চালু করতে README ও setup.sql অনুসরণ করো।</div><div class="adminCard"><h3>Google দিয়ে লগইন</h3><button class="primary" onclick="googleLogin()">Google অ্যাকাউন্ট দিয়ে লগইন</button> <button class="primary" onclick="logout()">লগআউট</button></div><div id="adminTools" style="display:none">
-<div class="adminCard"><h3>দোকানের নাম</h3><input class="field" id="editName" value="Afsana Fashion & Lifestyle"><button class="primary" onclick="saveName()">নাম সেভ</button></div>
-<div class="adminGrid"><div class="adminCard"><h3>অফার ১</h3><input class="field" id="e1" placeholder="যেমন: Flat 30% OFF"><input class="field" id="e1s" placeholder="Fashion Collection"><button class="primary" onclick="saveOffer(1)">সেভ</button></div><div class="adminCard"><h3>অফার ২</h3><input class="field" id="e2" placeholder="যেমন: Up to 50% OFF"><input class="field" id="e2s" placeholder="Beauty & Care"><button class="primary" onclick="saveOffer(2)">সেভ</button></div></div>
-<div class="adminCard"><h3>নতুন পণ্য যোগ</h3><input class="field" id="pname" placeholder="পণ্যের নাম"><input class="field" id="pprice" placeholder="দাম (৳)"><input class="field" id="pemoji" placeholder="ছবির বদলে ইমোজি (যেমন 👕)"><button class="primary" onclick="addProduct()">পণ্য যোগ করুন</button></div>
-<div class="adminCard"><h3>ব্যানার স্লাইডের লেখা</h3><input class="field" id="btitle" placeholder="ব্যানারের শিরোনাম"><button class="primary" onclick="saveBanner()">প্রথম ব্যানারের শিরোনাম সেভ</button></div>
-</div></div>
+<div class="preview-ribbon">ডিজাইন প্রিভিউ — এটি নমুনা, এখনো লাইভ শপ নয়</div>
+<div class="topline">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি • সহজে অর্ডার করুন</div>
+<header class="site-header">
+<button class="menu-button" id="menuButton" aria-label="মেনু খুলুন"><span></span><span></span><span></span></button>
+<a class="brand" href="#"><span class="brand-mark">A</span><span><b>Afsana</b><small>FASHION & LIFESTYLE</small></span></a>
+<a class="header-order" href="#products">পণ্য দেখুন <span>↗</span></a>
+</header>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><div><b>ক্যাটাগরি</b><small>আপনার পছন্দের পণ্য বেছে নিন</small></div><button id="closeDrawer">×</button></div>
+<button class="category-link active" data-cat="all">✦ সব পণ্য</button><button class="category-link" data-cat="dress">👗 লেডিস পোশাক</button><button class="category-link" data-cat="beauty">💄 কসমেটিকস</button><button class="category-link" data-cat="bag">👜 ব্যাগ</button><button class="category-link" data-cat="jewel">💍 জুয়েলারি</button><button class="category-link" data-cat="shoe">👡 ফুটওয়্যার</button>
+<div class="drawer-note">Afsana Fashion & Lifestyle<br><small>ধন্যবাদ আমাদের সঙ্গে থাকার জন্য।</small></div></aside>
+<main>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">YOUR STYLE, YOUR STORY</span><h1>আপনার পছন্দ,<br><em>আপনার স্টাইল।</em></h1><p>ফ্যাশন ও লাইফস্টাইলের সুন্দর সব পণ্য এখন এক জায়গায়।</p><a class="primary-button" href="#products">শপিং শুরু করুন <span>→</span></a></div>
+<div class="hero-art"><div class="hero-orbit"></div><div class="hero-image" style="background:linear-gradient(145deg,#d4a7a0,#a75f6a)"><div class="hero-fallback">AF<br><small>STYLE EDIT</small></div></div><div class="hero-sticker">NEW<br>COLLECTION</div></div><div class="hero-bottom"><span>01 — DISCOVER</span><span>FASHION • BEAUTY • LIFESTYLE</span></div></section>
+<section class="benefits"><div><span>✦</span><b>পছন্দের কালেকশন</b><small>বেছে নিন নিজের মতো</small></div><div><span>♧</span><b>ক্যাশ অন ডেলিভারি</b><small>পণ্য হাতে পেয়ে মূল্য দিন</small></div><div><span>⌁</span><b>সারা বাংলাদেশে</b><small>ডেলিভারি সুবিধা</small></div></section>
+<section class="products-section" id="products"><div class="section-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>আমাদের কালেকশন</h2><p>পছন্দের পণ্যটি খুঁজে নিন</p></div><span class="product-count">৪ টি পণ্য</span></div>
+<div class="filter-row"><button class="filter-chip selected">সব পণ্য</button><button class="filter-chip">লেডিস পোশাক</button><button class="filter-chip">কসমেটিকস</button><button class="filter-chip">ব্যাগ</button><button class="filter-chip">জুয়েলারি</button></div>
+<div class="product-grid">
+<article class="product-card"><div class="preview-product-image one">AF</div><div class="product-info"><small>লেডিস পোশাক</small><h3>এলিগ্যান্ট থ্রি-পিস</h3><div class="price">৳ ১,২৫০</div><p class="product-description">নমুনা পণ্য — আপনার পণ্য দিয়ে বদলানো যাবে।</p><button class="order-button" onclick="alert('এটি শুধু ডিজাইন প্রিভিউ। লাইভ অর্ডার এখনো চালু হয়নি।')">অর্ডার করুন</button></div></article>
+<article class="product-card"><div class="preview-product-image two">✦</div><div class="product-info"><small>কসমেটিকস</small><h3>বিউটি কালেকশন</h3><div class="price">৳ ৬৫০</div><p class="product-description">নমুনা পণ্য — আপনার পণ্য দিয়ে বদলানো যাবে।</p><button class="order-button" onclick="alert('এটি শুধু ডিজাইন প্রিভিউ। লাইভ অর্ডার এখনো চালু হয়নি।')">অর্ডার করুন</button></div></article>
+<article class="product-card"><div class="preview-product-image three">A</div><div class="product-info"><small>ব্যাগ</small><h3>ডেইলি ইউজ ব্যাগ</h3><div class="price">৳ ৯৫০</div><p class="product-description">নমুনা পণ্য — আপনার পণ্য দিয়ে বদলানো যাবে।</p><button class="order-button" onclick="alert('এটি শুধু ডিজাইন প্রিভিউ। লাইভ অর্ডার এখনো চালু হয়নি।')">অর্ডার করুন</button></div></article>
+<article class="product-card"><div class="preview-product-image four">AF</div><div class="product-info"><small>জুয়েলারি</small><h3>সিম্পল জুয়েলারি সেট</h3><div class="price">৳ ৪৫০</div><p class="product-description">নমুনা পণ্য — আপনার পণ্য দিয়ে বদলানো যাবে।</p><button class="order-button" onclick="alert('এটি শুধু ডিজাইন প্রিভিউ। লাইভ অর্ডার এখনো চালু হয়নি।')">অর্ডার করুন</button></div></article>
+</div></section>
+<section class="closing-banner"><div><span class="eyebrow">AFSANA FASHION & LIFESTYLE</span><h2>সৌন্দর্য থাকুক<br>প্রতিদিনের পছন্দে।</h2></div><a href="#products" class="light-button">পণ্য দেখুন ↗</a></section>
+</main><footer><a class="footer-brand">Afsana <span>Fashion & Lifestyle</span></a><p>আপনার পছন্দের ফ্যাশন ও লাইফস্টাইল পণ্যের ঠিকানা।</p><small>© 2026 Afsana Fashion & Lifestyle</small></footer>
 <script>
-const CONFIG={SUPABASE_URL:"YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY:"YOUR_SUPABASE_ANON_KEY",ADMIN_EMAIL:"YOUR_GMAIL@gmail.com"};
-let db=null,slide=0,slideTimer=null;
-const cats=["নারীদের পোশাক","পুরুষদের পোশাক","শিশুদের পোশাক","ব্যাগ ও পার্স","জুয়েলারি","ফুটওয়্যার","কসমেটিক্স","হোম ও লিভিং","এক্সেসরিজ","আরও দেখুন"];
-const icons=["👗","👔","👶","👜","💎","👟","💄","🏠","🕶️","☷"];
-function renderCats(){let s=cats.map((c,i)=>`<div class="cat"><span>${icons[i]}</span>${c}<span style="margin-left:auto">›</span></div>`).join("");document.getElementById('sideCatList').innerHTML=s;document.getElementById('drawerCatList').innerHTML=s}
-renderCats();
-function openDrawer(){document.getElementById('drawerShade').style.display='block'}function closeDrawer(e){if(!e||e.target.id==='drawerShade'||e.target.className==='close')document.getElementById('drawerShade').style.display='none'}
-function runSlides(){const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots i')];clearInterval(slideTimer);slideTimer=setInterval(()=>{slides[slide].classList.remove('active');dots[slide].classList.remove('on');slide=(slide+1)%slides.length;slides[slide].classList.add('active');dots[slide].classList.add('on')},4000)}runSlides();
-function openOrder(p){document.getElementById('chosenProduct').textContent='পণ্য: '+p;document.getElementById('orderShade').style.display='flex'}function closeOrder(){document.getElementById('orderShade').style.display='none'}
-document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();let f=new FormData(e.target),o=Object.fromEntries(f.entries());o.product=document.getElementById('chosenProduct').textContent.replace('পণ্য: ','');o.created_at=new Date().toISOString();if(db){let {error}=await db.from('orders').insert(o);if(error){alert('অর্ডার জমা হয়নি: '+error.message);return}}else{let arr=JSON.parse(localStorage.getItem('afsana_demo_orders')||'[]');arr.push(o);localStorage.setItem('afsana_demo_orders',JSON.stringify(arr))}document.getElementById('orderMsg').textContent='ধন্যবাদ! আপনার অর্ডার গ্রহণ করা হয়েছে (ডেমো/কনফিগার করা ডেটাবেজ অনুযায়ী)।';e.target.reset()});
-function searchProducts(){let q=document.getElementById('searchBox').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.innerText.toLowerCase().includes(q)?'':'none')}
-async function init(){if(CONFIG.SUPABASE_URL.startsWith('http')&&CONFIG.SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY'){db=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY)}}
-init();
-function googleLogin(){if(!db){alert('প্রথমে README অনুযায়ী Supabase URL ও anon key বসাও।');return}db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+'#admin'}})}
-async function logout(){if(db)await db.auth.signOut();checkAuth()}
-async function checkAuth(){if(!location.hash.includes('admin')){document.getElementById('adminView').style.display='none';document.getElementById('storeView').style.display='block';return}document.getElementById('storeView').style.display='none';document.getElementById('adminView').style.display='block';if(!db){document.getElementById('adminStatus').textContent='প্রিভিউ: Supabase কনফিগার করা হয়নি।';return}let {data:{session}}=await db.auth.getSession();let ok=session&&session.user.email.toLowerCase()===CONFIG.ADMIN_EMAIL.toLowerCase();document.getElementById('adminTools').style.display=ok?'block':'none';document.getElementById('adminStatus').textContent=ok?'লগইন সফল: '+session.user.email:'অ্যাক্সেস নেই। অনুমোদিত Gmail দিয়ে লগইন করো।'}
-window.addEventListener('hashchange',checkAuth);checkAuth();
-async function saveName(){let v=document.getElementById('editName').value;if(db){let {error}=await db.from('site_settings').upsert({id:1,store_name:v});if(error)return alert(error.message)}document.getElementById('storeName').innerHTML=v.replace('Fashion & Lifestyle','<span>Fashion & Lifestyle</span>');alert('নাম সেভ হয়েছে')}
-async function saveOffer(n){let title=document.getElementById('e'+n).value,sub=document.getElementById('e'+n+'s').value;if(db){let {error}=await db.from('offers').upsert({id:n,title,subtitle:sub});if(error)return alert(error.message)}document.getElementById('offer'+n+'Discount').textContent=title;document.getElementById('offer'+n+'Sub').textContent=sub;alert('অফার সেভ হয়েছে')}
-async function addProduct(){let name=document.getElementById('pname').value,price=document.getElementById('pprice').value,emoji=document.getElementById('pemoji').value||'🛍';if(!name||!price)return alert('নাম ও দাম দাও');if(db){let {error}=await db.from('products').insert({name,price:Number(price),emoji});if(error)return alert(error.message)}let el=document.createElement('div');el.className='product';el.innerHTML=`<div class="pic">${emoji}</div><h3>${name}</h3><div class="price">৳${price}</div><button class="order">অর্ডার করুন</button>`;el.querySelector('button').onclick=()=>openOrder(name);document.getElementById('products').appendChild(el);alert('পণ্য যোগ হয়েছে')}
-async function saveBanner(){let v=document.getElementById('btitle').value;if(!v)return;document.querySelector('.slide h2').textContent=v;if(db){let {error}=await db.from('site_settings').upsert({id:1,banner_title:v});if(error)return alert(error.message)}alert('ব্যানারের লেখা সেভ হয়েছে')}
+const drawer=document.getElementById('drawer'),back=document.getElementById('drawerBackdrop');
+document.getElementById('menuButton').onclick=()=>{drawer.classList.add('open');back.classList.add('open')};
+function close(){drawer.classList.remove('open');back.classList.remove('open')}
+document.getElementById('closeDrawer').onclick=close;back.onclick=close;
+document.querySelectorAll('.category-link').forEach(b=>b.onclick=()=>{document.querySelectorAll('.category-link').forEach(x=>x.classList.remove('active'));b.classList.add('active');close();document.getElementById('products').scrollIntoView({behavior:'smooth'})});
 </script>
 </body></html>
